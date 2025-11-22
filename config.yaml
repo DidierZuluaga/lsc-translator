@@ -1,0 +1,40 @@
+# =========================================================
+# LSC-Translator: Archivo de Configuración del Sistema
+# =========================================================
+
+system:
+  # Clases del alfabeto dactilológico LSC (27 clases: A-Z + Ñ)
+  class_names: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "Ñ", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+  # Número de clases de salida
+  num_classes: 27
+  # Dimensión de la característica de entrada (21 landmarks * 3 coordenadas: x, y, z)
+  input_dim: 63
+
+paths:
+  # Rutas de directorios
+  data_raw_dir: "data/raw"
+  data_landmarks_dir: "data/landmarks"
+  # Archivos de salida del preprocesamiento
+  landmarks_file: "data/landmarks/all_landmarks.npy"
+  labels_file: "data/landmarks/all_labels.npy"
+  # Ubicación donde se guarda el mejor modelo entrenado
+  model_save_path: "models/trained/lsc_model.keras"
+
+capture:
+  # Parámetros para la herramienta de data_capture.py
+  samples_per_class: 50 
+  capture_fps: 15 # Tasa de captura en frames por segundo
+
+model:
+  # Hiperparámetros de Entrenamiento para la DNN
+  test_split_ratio: 0.20
+  epochs: 100
+  batch_size: 32
+  optimizer: "adam"
+  loss_function: "categorical_crossentropy"
+
+mediapipe:
+  # Parámetros para el modelo MediaPipe Hands
+  min_detection_confidence: 0.70
+  min_tracking_confidence: 0.50
+  model_complexity: 1 # 0 (Lite) o 1 (Full)
